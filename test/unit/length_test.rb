@@ -42,7 +42,7 @@ class LengthTest < ActiveSupport::TestCase
   def test_issue_stores_millimetres_and_filter_finds_it
     field = IssueCustomField.generate!(:name => 'Bolt', :field_format => 'length_mm', :is_for_all => true,
                                        :is_filter => true, :trackers => Tracker.all)
-    issue = Issue.generate!(:custom_field_values => { field.id => '1/2 in' })
+    issue = Issue.generate!(:project_id => 1, :tracker_id => 1, :custom_field_values => { field.id => '1/2 in' })
     assert_equal '12.7', issue.reload.custom_field_value(field)
 
     issue.custom_field_values = { field.id => 'about a metre' }
