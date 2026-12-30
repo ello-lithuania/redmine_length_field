@@ -1,0 +1,3 @@
+en:
+  label_length_mm: Length (mm and inches)
+  error_length_mm: is not a length (use for example 38.1 mm, 12 cm or 1 1/2 in)
